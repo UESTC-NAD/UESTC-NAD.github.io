@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#040812">
+  <meta name="description" content="LUMEN: The Glass Observatory — a handcrafted, high-difficulty optical puzzle game. Bend starlight through mirrors, prisms, coloured glass and star wells to wake the twelve constellations.">
+  <title>LUMEN — The Glass Observatory</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060c1b'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23d3a55c' stroke-width='1.5'/%3E%3Cpath d='M32 10l5.2 16.8L54 32l-16.8 5.2L32 54l-5.2-16.8L10 32l16.8-5.2z' fill='%23ffe3a6'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="hero">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <canvas id="cosmos" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════ HERO ══════════════════════════ -->
+  <section class="screen hero is-active" id="hero" aria-labelledby="hero-title">
+    <header class="hero-nav">
+      <a class="brand-mini" href="#" id="hero-brand" aria-label="LUMEN — The Glass Observatory, home">
+        <span class="brand-star" aria-hidden="true">✦</span>
+        <span class="brand-word">LUMEN</span>
+      </a>
+      <div class="nav-actions">
+        <button class="nav-link" id="hero-guide-btn" type="button">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.9"/><circle cx="12" cy="17" r=".6" fill="currentColor" stroke="none"/></svg>
+          Field Guide
+        </button>
+        <button class="icon-btn sound-toggle" type="button" data-sound aria-label="Mute sound" aria-pressed="false" title="Sound on">
+          <svg class="ico ico-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2l4.3 3.6V5.9L7.2 9.5H4z"/><path d="M15.2 9a4.2 4.2 0 0 1 0 6"/><path d="M17.8 6.4a8 8 0 0 1 0 11.2"/></svg>
+          <svg class="ico ico-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2l4.3 3.6V5.9L7.2 9.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="hero-body">
+      <div class="hero-copy">
+        <p class="eyebrow reveal-up"><span class="eyebrow-line"></span>An Astral Mechanics Puzzle</p>
+        <h1 class="hero-title" id="hero-title" aria-label="Lumen">
+          <span class="title-letter" style="--i:0">L</span><span class="title-letter" style="--i:1">U</span><span class="title-letter" style="--i:2">M</span><span class="title-letter" style="--i:3">E</span><span class="title-letter" style="--i:4">N</span>
+        </h1>
+        <p class="hero-subtitle reveal-up" style="--delay:.5s">The Glass Observatory</p>
+        <p class="hero-lede reveal-up" style="--delay:.62s">
+          High above the clouds, the last observatory has gone dark. Twelve sealed plates hold the sky in place — and every one of them is waiting for a steady hand to bend the light back into its constellations.
+        </p>
+        <div class="hero-actions reveal-up" style="--delay:.74s">
+          <button class="btn btn-primary btn-hero" id="hero-primary" type="button">
+            <span class="btn-label" id="hero-primary-label">Begin the Descent</span>
+            <span class="btn-sub" id="hero-primary-sub">Twelve plates await</span>
+            <svg class="ico btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </button>
+          <button class="btn btn-ghost btn-hero-ghost" id="hero-atlas" type="button">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3c3 2.7 3 15.3 0 18M3.6 9.2h16.8M3.6 14.8h16.8"/></svg>
+            <span id="hero-atlas-label">Star Atlas</span>
+          </button>
+        </div>
+        <div class="hero-meta reveal-up" style="--delay:.88s">
+          <div class="meta-item"><strong>XII</strong><span>Hand-built plates</span></div>
+          <div class="meta-rule" aria-hidden="true"></div>
+          <div class="meta-item"><strong>XVI</strong><span>Turnable glasses at the last gate</span></div>
+          <div class="meta-rule" aria-hidden="true"></div>
+          <div class="meta-item"><strong>No. 1</strong><span>Every plate has one true sky</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-horizon"></div>
+        <div class="orrery-aura"></div>
+        <div class="orrery">
+          <svg class="armillary" viewBox="0 0 640 640" role="presentation">
+            <defs>
+              <radialGradient id="armCore" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fffdf3"/>
+                <stop offset="16%" stop-color="#ffe8b5"/>
+                <stop offset="42%" stop-color="#f2b55f" stop-opacity=".55"/>
+                <stop offset="72%" stop-color="#b97428" stop-opacity=".14"/>
+                <stop offset="100%" stop-color="#b97428" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="armGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff3d4"/>
+                <stop offset="28%" stop-color="#d7ab68"/>
+                <stop offset="56%" stop-color="#8d6837"/>
+                <stop offset="80%" stop-color="#e2bc7d"/>
+                <stop offset="100%" stop-color="#f9e2b3"/>
+              </linearGradient>
+              <linearGradient id="armGoldSoft" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#8d6837" stop-opacity=".15"/>
+                <stop offset="50%" stop-color="#f2d49b" stop-opacity=".85"/>
+                <stop offset="100%" stop-color="#8d6837" stop-opacity=".2"/>
+              </linearGradient>
+              <filter id="armGlow" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="7" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="armGlowWide" x="-120%" y="-120%" width="340%" height="340%">
+                <feGaussianBlur stdDeviation="16"/>
+              </filter>
+            </defs>
+
+            <circle cx="320" cy="320" r="212" fill="url(#armCore)" opacity=".85"/>
+            <circle cx="320" cy="320" r="300" fill="none" stroke="url(#armGoldSoft)" stroke-width="1" opacity=".4"/>
+
+            <g class="arm-static">
+              <circle cx="320" cy="320" r="284" fill="none" stroke="url(#armGold)" stroke-width="1.1" opacity=".75"/>
+              <circle cx="320" cy="320" r="270" fill="none" stroke="#d6aa68" stroke-width=".8" opacity=".42" stroke-dasharray="1 8"/>
+              <circle cx="320" cy="320" r="218" fill="none" stroke="url(#armGoldSoft)" stroke-width=".9" opacity=".55"/>
+              <g id="arm-ticks"></g>
+              <g id="arm-numerals"></g>
+            </g>
+
+            <g class="arm-orbit arm-orbit-a">
+              <ellipse cx="320" cy="320" rx="270" ry="92" fill="none" stroke="url(#armGold)" stroke-width="1.7" opacity=".82"/>
+              <ellipse cx="320" cy="320" rx="270" ry="92" fill="none" stroke="#f5d9a4" stroke-width=".6" opacity=".3" stroke-dasharray="2 10" transform="rotate(3 320 320)"/>
+              <circle cx="590" cy="320" r="6.5" fill="#fff3d4" filter="url(#armGlow)"/>
+              <circle cx="50" cy="320" r="4" fill="#e7bd7b"/>
+              <circle cx="453" cy="394" r="3" fill="#dfe8ff"/>
+            </g>
+
+            <g class="arm-orbit arm-orbit-b">
+              <ellipse cx="320" cy="320" rx="250" ry="126" fill="none" stroke="url(#armGoldSoft)" stroke-width="1.5" opacity=".72"/>
+              <circle cx="96" cy="424" r="5.5" fill="#d7ecff" filter="url(#armGlow)"/>
+              <circle cx="544" cy="216" r="3.2" fill="#f4d49a"/>
+              <circle cx="273" cy="446" r="2.7" fill="#cdd9ff"/>
+            </g>
+
+            <g class="arm-orbit arm-orbit-c">
+              <ellipse cx="320" cy="320" rx="186" ry="256" fill="none" stroke="url(#armGold)" stroke-width="1.15" opacity=".58" transform="rotate(24 320 320)"/>
+              <circle cx="468" cy="128" r="4" fill="#ffe8ba" filter="url(#armGlow)"/>
+              <circle cx="155" cy="441" r="3" fill="#bcd4ff"/>
+              <circle cx="369" cy="172" r="2.5" fill="#f6dfb3"/>
+            </g>
+
+            <g class="arm-orbit arm-orbit-d">
+              <ellipse cx="320" cy="320" rx="138" ry="246" fill="none" stroke="url(#armGoldSoft)" stroke-width="1" opacity=".5" transform="rotate(-32 320 320)"/>
+              <circle cx="474" cy="427" r="3.4" fill="#ffe4b0"/>
+              <circle cx="196" cy="188" r="2.4" fill="#d4ddff"/>
+            </g>
+
+            <g class="arm-star" filter="url(#armGlow)">
+              <path d="M320 236 L338 297 L401 306 L352 342 L367 405 L320 369 L273 405 L288 342 L239 306 L302 297 Z" fill="#fff5dc"/>
+              <path d="M320 268 L327 312 L370 320 L327 328 L320 372 L313 328 L270 320 L313 312 Z" fill="#ffffff"/>
+            </g>
+            <circle cx="320" cy="320" r="150" fill="none" stroke="#ffe2a8" stroke-width="2.2" opacity=".16" filter="url(#armGlowWide)"/>
+            <g class="arm-tiny-stars" fill="#fff2d4">
+              <circle cx="232" cy="148" r="2"/><circle cx="428" cy="120" r="1.7"/><circle cx="512" cy="458" r="2.2"/>
+              <circle cx="166" cy="286" r="1.5"/><circle cx="398" cy="528" r="1.8"/><circle cx="138" cy="518" r="1.3"/>
+              <circle cx="572" cy="246" r="1.4"/><circle cx="284" cy="72" r="1.5"/>
+            </g>
+          </svg>
+        </div>
+        <div class="hero-landscape">
+          <svg viewBox="0 0 900 320" preserveAspectRatio="none" role="presentation">
+            <defs>
+              <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a1730"/><stop offset="100%" stop-color="#040812"/></linearGradient>
+              <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#050b18"/><stop offset="100%" stop-color="#02050b"/></linearGradient>
+              <radialGradient id="domeLamp" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff0c8"/><stop offset="45%" stop-color="#ffc36c" stop-opacity=".8"/><stop offset="100%" stop-color="#ffb055" stop-opacity="0"/></radialGradient>
+            </defs>
+            <path d="M0 256 C110 230 190 246 292 204 C402 160 510 174 614 196 C712 216 802 170 900 184 L900 320 L0 320 Z" fill="url(#hillA)" opacity=".92"/>
+            <path d="M0 286 C150 254 250 276 370 252 C500 224 590 250 706 232 C792 220 850 226 900 216 L900 320 L0 320 Z" fill="url(#hillB)"/>
+            <g class="observatory">
+              <path d="M610 216 A46 46 0 0 1 702 216 Z" fill="#07101f" stroke="#c89d5e" stroke-opacity=".55" stroke-width="1.3"/>
+              <path d="M656 170 L656 154 M646 160 L666 160" stroke="#caa267" stroke-width="1.2" stroke-opacity=".7"/>
+              <rect x="608" y="216" width="96" height="20" fill="#050b17" stroke="#c89d5e" stroke-opacity=".3"/>
+              <path d="M656 200 L674 200 L674 226 L656 226 Z" fill="#0a1730" stroke="#c89d5e" stroke-opacity=".35"/>
+              <circle cx="626" cy="196" r="18" fill="url(#domeLamp)" opacity=".85"/>
+              <circle cx="626" cy="196" r="2.8" fill="#ffe9bd"/>
+              <path d="M648 190 A34 34 0 0 1 686 196" fill="none" stroke="#caa267" stroke-opacity=".28" stroke-width="1"/>
+            </g>
+            <g fill="#ffd897">
+              <rect x="778" y="236" width="2.4" height="4" opacity=".7"/><rect x="790" y="236" width="2.4" height="4" opacity=".45"/>
+              <rect x="236" y="242" width="2.2" height="4" opacity=".55"/><rect x="249" y="242" width="2.2" height="4" opacity=".35"/>
+            </g>
+          </svg>
+        </div>
+        <div class="hero-art-caption">
+          <span>Armillary of the Lost Meridian</span><span class="caption-rule"></span><span>Est. MDCXLII</span>
+        </div>
+      </div>
+    </div>
+
+    <footer class="hero-footer">
+      <span class="hero-foot-left reveal-up" style="--delay:1s">Optical puzzles · Twelve plates · One lost sky</span>
+      <span class="hero-foot-right reveal-up" style="--delay:1s"><span class="foot-star" aria-hidden="true">✦</span>Aim the light · wake the sky</span>
+    </footer>
+  </section>
+
+  <!-- ══════════════════════════ GAME ══════════════════════════ -->
+  <section class="screen game" id="game" aria-labelledby="level-title">
+    <header class="topbar">
+      <button class="brand" id="go-hero" type="button" aria-label="Return to the observatory entrance">
+        <span class="brand-star" aria-hidden="true">✦</span>
+        <span class="brand-words"><span class="brand-word">LUMEN</span><small>The Glass Observatory</small></span>
+      </button>
+
+      <button class="top-progress" id="top-progress" type="button" aria-label="Open the Star Atlas" title="Open the Star Atlas">
+        <span class="progress-copy"><span id="top-progress-label">Plate I of XII</span></span>
+        <span class="progress-dots" id="progress-dots" aria-hidden="true"></span>
+      </button>
+
+      <div class="topbar-actions">
+        <button class="nav-link top-link" id="btn-atlas" type="button" aria-label="Open the Star Atlas">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3c3 2.7 3 15.3 0 18M3.6 9.2h16.8M3.6 14.8h16.8"/></svg>
+          <span>Star Atlas</span>
+        </button>
+        <button class="icon-btn" id="btn-help" type="button" aria-label="Open the field guide" title="Field guide (?)">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.9"/><circle cx="12" cy="17" r=".6" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button class="icon-btn sound-toggle" type="button" data-sound aria-label="Mute sound" aria-pressed="false" title="Sound on">
+          <svg class="ico ico-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2l4.3 3.6V5.9L7.2 9.5H4z"/><path d="M15.2 9a4.2 4.2 0 0 1 0 6"/><path d="M17.8 6.4a8 8 0 0 1 0 11.2"/></svg>
+          <svg class="ico ico-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2l4.3 3.6V5.9L7.2 9.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="game-layout" id="main-content">
+      <aside class="panel" aria-label="Plate dossier">
+        <div class="panel-inner">
+          <div class="plate-head">
+            <p class="eyebrow"><span>Plate</span> <b id="level-numeral">I</b><span class="numeral-total">/ XII</span></p>
+            <span class="difficulty-chip" id="level-difficulty" data-difficulty="Initiate">Initiate</span>
+          </div>
+          <h2 id="level-title">First Light</h2>
+          <p class="constellation-line"><span class="constellation-star" aria-hidden="true">✦</span><span id="level-constellation">Lyra</span><span class="constellation-tag">Constellation</span></p>
+          <blockquote class="epigraph" id="level-epigraph"></blockquote>
+
+          <div class="panel-rule" aria-hidden="true"><span>✦</span></div>
+
+          <section class="panel-section" aria-labelledby="seals-heading">
+            <div class="section-heading">
+              <h3 id="seals-heading">Star Seals</h3>
+              <span class="section-count" id="seal-count">0 / 1 awake</span>
+            </div>
+            <ul class="objectives" id="objectives"></ul>
+          </section>
+
+          <section class="panel-section" aria-labelledby="notes-heading">
+            <div class="section-heading"><h3 id="notes-heading">Field Notes</h3></div>
+            <ul class="field-notes" id="level-notes"></ul>
+          </section>
+
+          <div class="panel-rule subtle" aria-hidden="true"></div>
+
+          <div class="stats" aria-label="Plate statistics">
+            <div class="stat"><span class="stat-label">Turns</span><strong id="move-count">00</strong></div>
+            <div class="stat"><span class="stat-label">Optimal</span><strong id="par-value">02</strong></div>
+            <div class="stat"><span class="stat-label">Hints</span><strong id="hint-count">0</strong></div>
+          </div>
+
+          <div class="panel-actions">
+            <button class="btn btn-panel btn-hint" id="btn-hint" type="button" title="Reveal one correct turn (H)">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg>
+              <span>Ask the Stars</span>
+            </button>
+            <button class="btn btn-panel btn-reset" id="btn-reset" type="button" title="Reset this plate (R)">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4 5v4.5h4.5"/></svg>
+              <span>Reset</span>
+            </button>
+          </div>
+          <p class="hint-message" id="hint-message" role="status" aria-live="polite"></p>
+        </div>
+        <div class="panel-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </aside>
+
+      <section class="stage" aria-label="Optical apparatus">
+        <div class="stage-caption stage-caption-top">
+          <span class="caption-label">Apparatus</span>
+          <span class="caption-line" aria-hidden="true"></span>
+          <span class="caption-value" id="stage-plate-label">Plate I</span>
+          <span class="mobile-swipe-cue" id="swipe-cue" hidden>Swipe to pan</span>
+        </div>
+
+        <div class="board-viewport" id="board-viewport">
+          <div class="board-frame">
+            <div class="board-shell" id="board-shell">
+              <canvas id="board" aria-label="Optical apparatus. Brass-ringed instruments can be turned."></canvas>
+              <div class="board-overlay" id="board-overlay"></div>
+              <div class="board-glow" aria-hidden="true"></div>
+            </div>
+            <span class="frame-corner frame-corner-tl" aria-hidden="true"></span>
+            <span class="frame-corner frame-corner-tr" aria-hidden="true"></span>
+            <span class="frame-corner frame-corner-bl" aria-hidden="true"></span>
+            <span class="frame-corner frame-corner-br" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="stage-caption stage-caption-bottom">
+          <span class="stage-hint" id="stage-hint">Tap a brass-ringed instrument to turn it.</span>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <!-- ══════════════════════════ OVERLAYS ══════════════════════════ -->
+  <div class="overlay" id="atlas-overlay" role="dialog" aria-modal="true" aria-labelledby="atlas-title" aria-hidden="true">
+    <div class="modal modal-atlas">
+      <button class="modal-close" type="button" data-close aria-label="Close the Star Atlas">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <header class="modal-head atlas-head">
+        <p class="eyebrow"><span class="eyebrow-line"></span>The Observatory Ledger</p>
+        <h2 id="atlas-title">Star Atlas</h2>
+        <p class="modal-lede">Twelve sealed plates, each holding one constellation in glass. Restore a plate to unseal the next — and return to any you have already woken.</p>
+      </header>
+      <div class="atlas-progress">
+        <div class="atlas-progress-copy"><span id="atlas-progress-label">0 of 12 plates restored</span><span id="atlas-progress-sub">The dome is dark</span></div>
+        <div class="atlas-bar" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="atlas-bar"><span id="atlas-bar-fill"></span></div>
+      </div>
+      <div class="atlas-grid" id="atlas-grid"></div>
+      <footer class="atlas-foot">
+        <div class="atlas-legend"><span><i class="legend-dot optimal"></i>Optimal</span><span><i class="legend-dot unassisted"></i>Unassisted</span><span><i class="legend-dot sealed"></i>Sealed</span></div>
+        <button class="text-btn danger-soft" id="btn-erase" type="button">Erase my progress</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="overlay" id="help-overlay" role="dialog" aria-modal="true" aria-labelledby="help-title" aria-hidden="true">
+    <div class="modal modal-help">
+      <button class="modal-close" type="button" data-close aria-label="Close the field guide">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <header class="modal-head">
+        <p class="eyebrow"><span class="eyebrow-line"></span>How to Read the Apparatus</p>
+        <h2 id="help-title">Field Guide</h2>
+        <p class="modal-lede">Light enters from the rim. Your task is to turn the brass-ringed instruments until every star seal is struck by the colour it remembers. There is exactly one winning arrangement on every plate.</p>
+      </header>
+
+      <div class="guide-grid">
+        <article class="guide-card">
+          <div class="guide-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="21" fill="none" stroke="currentColor" stroke-opacity=".35"/><circle cx="32" cy="32" r="15" fill="none" stroke="currentColor" stroke-opacity=".55"/><path d="M32 21l3.2 7.8L43 32l-7.8 3.2L32 43l-3.2-7.8L21 32l7.8-3.2z" fill="currentColor"/><path d="M52 32l5 0M32 7l0 5" stroke="currentColor" stroke-width="1.6"/></svg></div>
+          <div><h4>Starlight Feed</h4><p>Each apparatus is fed from the rim. The little diamond marks where the white ray enters the plate.</p></div>
+        </article>
+        <article class="guide-card">
+          <div class="guide-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18" fill="#0a1428" stroke="#d8aa61" stroke-width="3.5"/><circle cx="32" cy="32" r="24" fill="none" stroke="#d8aa61" stroke-width="1.2" stroke-dasharray="2 5"/><path d="M18 46L46 18" stroke="#fff4dc" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="2.6" fill="#d8aa61"/></svg></div>
+          <div><h4>Mirrors <em>turnable</em></h4><p>A mirror bends a ray through one right angle. Brass-ringed mirrors may be clicked or tapped; etched mirrors without a ring never move.</p></div>
+        </article>
+        <article class="guide-card">
+          <div class="guide-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" fill="none" stroke="#d8aa61" stroke-width="3"/><path d="M32 10L51 32L32 54L13 32Z" fill="#2a6a88" stroke="#bdefff" stroke-width="1.5"/><path d="M20 44L44 20" stroke="#fff4dc" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+          <div><h4>Prisms <em>turnable</em></h4><p>A prism lets one ray continue straight and bends a twin aside. Turning it swaps which side the twin takes — both rays matter.</p></div>
+        </article>
+        <article class="guide-card">
+          <div class="guide-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 9L50 22L47 44L32 55L17 44L14 22Z" fill="#ffc56b" stroke="#fff0c6" stroke-width="1.5"/><path d="M32 9L26 28L32 55L38 28Z" fill="#fff1c4" fill-opacity=".35"/><path d="M26 28L32 55L38 28" fill="none" stroke="#fff" stroke-opacity=".5"/></svg></div>
+          <div><h4>Pigment Glass</h4><p>A coloured gem overwrites the ray’s colour: amber (solar), cyan (lunar) or violet (nebular). A later glass replaces an earlier one.</p></div>
+        </article>
+        <article class="guide-card">
+          <div class="guide-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="19" fill="#0a1428" stroke="#e7bb78" stroke-width="2.5"/><circle cx="32" cy="32" r="25" fill="none" stroke="#e7bb78" stroke-width="1" stroke-dasharray="1 4"/><path d="M32 18l3.8 9.4L45 32l-9.2 4.6L32 46l-3.8-9.4L19 32l9.2-4.6z" fill="#fff3d2"/></svg></div>
+          <div><h4>Star Seals</h4><p>A seal drinks any ray that touches it, but wakes only to its own colour. A ray of the wrong colour is lost in silence. Wake them all.</p></div>
+        </article>
+        <article class="guide-card">
+          <div class="guide-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="#071624" stroke="#d8aa61" stroke-width="3"/><path d="M32 32c-3-6 6-8 8-3s-7 8-11 4 1-12 8-10 9 10 4 15" fill="none" stroke="#66ebdc" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="32" r="2.6" fill="#fff"/></svg></div>
+          <div><h4>Star Wells</h4><p>Wells come in linked pairs. A ray entering one leaves its twin in the same direction — a well moves light, but never bends it.</p></div>
+        </article>
+        <article class="guide-card">
+          <div class="guide-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 13H40L51 24V40L40 51H24L13 40V24Z" fill="#0d1930" stroke="#d8aa61" stroke-width="1.6"/><circle cx="32" cy="32" r="9" fill="#03070f" stroke="#d8aa61" stroke-width="2"/><path d="M32 23a9 9 0 0 1 0 18" fill="none" stroke="#f6dca8" stroke-width="2"/></svg></div>
+          <div><h4>Eclipse Pillars</h4><p>Dark stones swallow light. They are not obstacles to remove — they are facts to route around.</p></div>
+        </article>
+        <article class="guide-card">
+          <div class="guide-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="13" width="21" height="16" rx="4" fill="#0a1428" stroke="#d8aa61" stroke-width="1.5"/><rect x="34" y="35" width="21" height="16" rx="4" fill="#0a1428" stroke="#d8aa61" stroke-width="1.5"/><path d="M34 21h10a6 6 0 0 1 6 6v8" fill="none" stroke="#e7bb78" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M16 21h8M40 43h8" stroke="#fff4dc" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+          <div><h4>Controls &amp; Courtesies</h4><p>Click / tap a brass ring, or use <kbd>Tab</kbd> and <kbd>Enter</kbd>. <kbd>←↑↓→</kbd> move between rings, <kbd>H</kbd> asks for a hint, <kbd>R</kbd> resets, <kbd>M</kbd> mutes. <kbd>Esc</kbd> closes panels.</p></div>
+        </article>
+      </div>
+
+      <footer class="help-foot">
+        <p><span class="help-star">✦</span> <strong>The Astronomer’s Rule:</strong> an instrument that no ray touches cannot be part of the answer. If a path leaves the plate, that branch is spent.</p>
+        <button class="btn btn-primary btn-small" type="button" data-close>Understood — let there be light</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="overlay" id="win-overlay" role="dialog" aria-modal="true" aria-labelledby="win-constellation-name" aria-hidden="true" data-static>
+    <div class="modal modal-win">
+      <div class="win-stars" aria-hidden="true"></div>
+      <p class="eyebrow win-eyebrow"><span class="eyebrow-line"></span>Constellation Restored<span class="eyebrow-line"></span></p>
+      <div class="win-figure" id="win-figure"></div>
+      <h2 class="win-name" id="win-constellation-name">Lyra</h2>
+      <p class="win-plate" id="win-plate-label">Plate I · First Light</p>
+      <p class="win-copy" id="win-copy"></p>
+      <div class="win-stats" id="win-stats"></div>
+      <div class="win-actions">
+        <button class="btn btn-primary" id="win-next" type="button"><span>Next Plate</span><svg class="ico btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        <button class="btn btn-ghost" id="win-replay" type="button">Replay Plate</button>
+        <button class="btn btn-text" id="win-atlas" type="button">Open Star Atlas</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">LUMEN needs JavaScript to bend its light. Please enable JavaScript and reload.</div>
+  </noscript>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
